@@ -1,9 +1,27 @@
 # ArchivesSpace Browser
+
+> **🆕 Importmap Support**: This gem now supports modern Rails applications using importmap-rails! See the [Importmap Migration Guide](./IMPORTMAP_MIGRATION.md) for details.
+
 A Rails Engine gem that provides an interface for selecting an ArchivalObject record from ArchivesSpace (via search/browse or direct selection by URI). The selected record is retrieved from the ArchivesSpace API and the data can be passed into a custom javascript function to be used for any purpose.
 
 > This project was developed by NC State University Libraries as part of ***['The Animal Turn': Digitizing Animal Protection and Human-Animal Studies Collections](https://www.lib.ncsu.edu/animal-turn)***, a three-year, grant-funded project undertaken in partnership with the [American Society for the Prevention of Cruelty to Animals (ASPCA)](https://www.aspca.org/) with funding from the [Council on Library and Information Resources (CLIR)](https://www.clir.org/).
 
 ## Installation and configuration
+
+### Quick Start for Importmap Apps (Rails 7+)
+
+**For modern Rails applications using importmap-rails**, see the comprehensive [Importmap Migration Guide](./IMPORTMAP_MIGRATION.md).
+
+Quick steps:
+1. Add gem to Gemfile and run `bundle install`
+2. Add meta tag to layout: `<meta name="app-root" content="<%= Rails.application.config.action_controller.relative_url_root %>">`
+3. Pin in `config/importmap.rb`: `pin "archivesspace_browser", to: "archivesspace_browser.js"`
+4. Import in your JavaScript: `import ArchivesspaceBrowser from "archivesspace_browser"`
+5. Configure ArchivesSpace connection (see below)
+
+### Legacy Sprockets Setup
+
+For applications still using Sprockets, follow the original instructions below.
 
 ### Gemfile
 
