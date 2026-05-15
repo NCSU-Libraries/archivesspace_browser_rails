@@ -336,7 +336,7 @@ class ArchivesspaceBrowser {
     show(this.resourceSearchResults);
     
     let content;
-    if (results.length == 0) {
+    if (!results || results.length == 0) {
       content = generateElement('div', ['results', 'no-results']);
       content.innerHTML = "No results";
     }
